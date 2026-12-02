@@ -13,6 +13,8 @@ namespace Tron
 {
     internal class Arena
     {
+        private int _cellSize = 20;
+        private int _
         private CellType[,] _cells;
         private int _columns;
         private int _rows;
@@ -49,6 +51,31 @@ namespace Tron
             _cells[cell.X, cell.Y] = owner;
         }
 
+        public void SpawnPowerUp()
+        {
+            int x = _random.Next(0, _columns);
+            int y = _random.Next(0, _rows);
+            _cells[x, y] = CellType.PowerUp;
+        }
+        public void Draw(SpriteBatch spriteBatch, Texture2D emptyTexture, Texture2D trailTexture, Texture2D powerUpTexture)
+        {
+            for (int x = 0; x < _columns; x++)
+            {
+                for (int y = 0; y < _rows; y++)
+                {
+                    Texture2D textureToDraw = emptyTexture;
+                    if (_cells[x, y] == CellType.Trail)
+                    {
+                        textureToDraw = trailTexture;
+                    }
+                    else if (_cells[x, y] == CellType.PowerUp)
+                    {
+                        textureToDraw = powerUpTexture;
+                    }
+                    spriteBatch.Draw(textureToDraw, new Rectangle(x * 10, y * 10, 10, 10), Color.White);
+                }
+            }
+        }
 
     }
 }
