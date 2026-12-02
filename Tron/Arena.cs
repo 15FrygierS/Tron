@@ -72,7 +72,7 @@ namespace Tron
                     {
                         textureToDraw = powerUpTexture;
                     }
-                    spriteBatch.Draw(textureToDraw, new Rectangle(x * 10, y * 10, 10, 10), Color.White);
+                    spriteBatch.Draw(textureToDraw, new Rectangle(x * _cellSize, y * _cellSize, _cellSize, _cellSize), Color.White);
                 }
             }
         }
