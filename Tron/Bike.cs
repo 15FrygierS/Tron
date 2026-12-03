@@ -1,0 +1,91 @@
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography.X509Certificates;
+using System.Text;
+using System.Threading.Tasks;
+using Point = Microsoft.Xna.Framework.Point;
+using Rectangle = Microsoft.Xna.Framework.Rectangle;
+
+namespace Tron
+{
+    internal class Bike
+    {
+        private Point _position;
+        private Direction _direction;
+        private Color _colour;
+        private Keys _upKey, _downKey, _leftKey, _rightKey;
+        private float _moveTimer;
+        private float _moveInterval;
+        private bool _isAlive;
+        private Texture2D _sheet;
+        private Texture2D _trail;
+
+        public Bike(Point start, Direction startDirection, Color colour, Keys up, Keys down, Keys left, Keys right)
+        {
+            _position = start;
+            _direction = startDirection;
+            _colour = colour;
+            _upKey = up;
+            _downKey = down;
+            _leftKey = left;
+            _rightKey = right;
+            _moveTimer = 0f;
+            _moveInterval = 0.4f; // Adjust this value to control the speed of the bike
+            _isAlive = true;
+        }
+
+        public bool Update(GameTime gameTime, KeyboardState keys)
+        {
+            bool moved = false;
+            if (keys.IsKeyDown(_downKey))
+                _direction = "down";
+            else if (keys.IsKeyDown(_upKey))
+                _direction = "up";
+            else if (keys.IsKeyDown(_leftKey))
+                _direction = "left";
+            else if (keys.IsKeyDown(_rightKey))
+                _direction = "right";
+
+            float deltatime = (float)gameTime.ElapsedGameTime.TotalSeconds;
+            _moveTimer += deltatime;
+            if (_moveTimer >= _moveInterval)
+            {
+                _moveTimer -= _moveInterval;
+                string direction = _direction.Movement(Keyboard.GetState());
+                Vector2 bike = _position.ToVector2();
+
+                if (direction == "up")
+                    bike.Y -= 1;
+                else if (direction == "down")
+                    bike.Y += 1;
+                else if (direction == "left")
+                    bike.X -= 1;
+                else if (direction == "right")
+                    bike.X += 1; 
+                moved = true;
+                _position = bike.ToPoint();
+                return moved;
+
+        public void Draw(SpriteBatch spriteBatch, int cellSize)
+        {
+            Rectangle source = new Rectangle( * cellSize, 0, cellSize, cellSize);
+            spriteBatch.Draw(_sheet, _position.ToVector2() * cellSize, source, _colour);
+        }
+        public Point Position { get { return _position; } }
+
+
+
+
+
+    }
+
+        } // Not completely done, and definitely requires plenty of fixing.
+   
+
