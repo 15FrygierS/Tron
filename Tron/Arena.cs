@@ -39,12 +39,11 @@ namespace Tron
         }
         public bool IsSafe(Point cell)
         {
-            bool safe = true;
-            if (cell.X < 0 || cell.X >= _columns || cell.Y < 0 || cell.Y >= _rows || _cells[cell.X, cell.Y] != CellType.Empty)
+            if (cell.X < 0 || cell.X >= _columns || cell.Y < 0 || cell.Y >= _rows || (_cells[cell.X, cell.Y] != CellType.Empty && _cells[cell.X, cell.Y] != CellType.PowerUp))
             {
-                safe = false;
+                return false;
             }
-            return safe;
+            return true;
         }
         public void MarkTrail(Point cell, CellType owner)
         {

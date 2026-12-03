@@ -1,0 +1,5 @@
+Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Size,Build Seconds
+"C:/Users/15DiachukA/source/repos/Tron/Tron/Content/floor.png","C:/Users/15DiachukA/source/repos/Tron/Tron/Content/bin/Windows/floor.xnb","TextureProcessor","Texture2DContent",521,1685,0.2197276
+"C:/Users/15DiachukA/source/repos/Tron/Tron/Content/power_gap.png","C:/Users/15DiachukA/source/repos/Tron/Tron/Content/bin/Windows/power_gap.xnb","TextureProcessor","Texture2DContent",786,1685,0.0086607
+"C:/Users/15DiachukA/source/repos/Tron/Tron/Content/power_speed.png","C:/Users/15DiachukA/source/repos/Tron/Tron/Content/bin/Windows/power_speed.xnb","TextureProcessor","Texture2DContent",856,1685,0.0076723
+"C:/Users/15DiachukA/source/repos/Tron/Tron/Content/wall.png","C:/Users/15DiachukA/source/repos/Tron/Tron/Content/bin/Windows/wall.xnb","TextureProcessor","Texture2DContent",510,1685,0.0051331
