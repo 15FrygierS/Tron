@@ -5,8 +5,14 @@
   <Config />
   <SourceFiles>
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/Arial.spritefont</File>
+    <File>C:/Users/szymo/source/repos/Tron/Tron/Content/beep.wav</File>
+    <File>C:/Users/szymo/source/repos/Tron/Tron/Content/MicrowaveBeep.wav</File>
+    <File>C:/Users/szymo/source/repos/Tron/Tron/Content/small_red.png</File>
   </SourceFiles>
   <DestFiles>
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
     <File xsi:nil="true" />
   </DestFiles>
 </SourceFileCollection>

@@ -1,2 +1,5 @@
 Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Size,Build Seconds
-"C:/Users/szymo/source/repos/Tron/Tron/Content/Arial.spritefont","C:/Users/szymo/source/repos/Tron/Tron/Content/bin/Windows/Arial.xnb","FontDescriptionProcessor","SpriteFontContent",507,37914,0.191369
+"C:/Users/szymo/source/repos/Tron/Tron/Content/Arial.spritefont","C:/Users/szymo/source/repos/Tron/Tron/Content/bin/Windows/Arial.xnb","FontDescriptionProcessor","SpriteFontContent",507,37914,0.1297863
+"C:/Users/szymo/source/repos/Tron/Tron/Content/beep.wav","C:/Users/szymo/source/repos/Tron/Tron/Content/bin/Windows/beep.xnb","SoundEffectProcessor","SoundEffectContent",31852,31913,0.2646908
+"C:/Users/szymo/source/repos/Tron/Tron/Content/MicrowaveBeep.wav","C:/Users/szymo/source/repos/Tron/Tron/Content/bin/Windows/MicrowaveBeep.xnb","SoundEffectProcessor","SoundEffectContent",72882,72943,0.2761404
+"C:/Users/szymo/source/repos/Tron/Tron/Content/small_red.png","C:/Users/szymo/source/repos/Tron/Tron/Content/bin/Windows/small_red.xnb","TextureProcessor","Texture2DContent",371,185,0.0070133
