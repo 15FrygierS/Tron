@@ -53,8 +53,20 @@ namespace Tron
 
         public void SpawnPowerUp()
         {
+            
             int x = _random.Next(0, _columns);
             int y = _random.Next(0, _rows);
+            int count = 0;
+            while(_cells[x, y] != CellType.Empty)
+            {
+                x = _random.Next(0, _columns);
+                y = _random.Next(0, _rows);
+                count++;
+                if (count > _columns * _rows)
+                {
+                    break;
+                }
+            }
             _cells[x, y] = CellType.PowerUp;
         }
         public void Draw(SpriteBatch spriteBatch, Texture2D emptyTexture, Texture2D trailTexture, Texture2D powerUpTexture)
