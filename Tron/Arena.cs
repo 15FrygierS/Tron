@@ -1,0 +1,92 @@
+﻿using Microsoft.VisualBasic;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
+using System;
+using System.IO;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Tron
+{
+    internal class Arena
+    {
+        private int _cellSize = 20;
+        //private int _
+        private CellType[,] _cells;
+        private int _columns;
+        private int _rows;
+        private Random _random = new Random();
+        
+        public Arena(int columns, int rows)
+        {
+            _columns = columns;
+            _rows = rows;
+            _cells = new CellType[columns, rows];
+            Reset();
+        }
+        public void Reset()
+        {
+            for (int x = 0; x < _columns; x++)
+            {
+                for (int y = 0; y < _rows; y++)
+                {
+                    _cells[x, y] = CellType.Empty;
+                }
+            }
+        }
+        public bool IsSafe(Point cell)
+        {
+            if (cell.X < 0 || cell.X >= _columns || cell.Y < 0 || cell.Y >= _rows || (_cells[cell.X, cell.Y] != CellType.Empty && _cells[cell.X, cell.Y] != CellType.PowerUp))
+            {
+                return false;
+            }
+            return true;
+        }
+        public void MarkTrail(Point cell, CellType owner)
+        {
+            _cells[cell.X, cell.Y] = owner;
+        }
+
+        public void SpawnPowerUp()
+        {
+            
+            int x = _random.Next(0, _columns);
+            int y = _random.Next(0, _rows);
+            int count = 0;
+            while(_cells[x, y] != CellType.Empty)
+            {
+                x = _random.Next(0, _columns);
+                y = _random.Next(0, _rows);
+                count++;
+                if (count > _columns * _rows)
+                {
+                    break;
+                }
+            }
+            _cells[x, y] = CellType.PowerUp;
+        }
+        public void Draw(SpriteBatch spriteBatch, Texture2D emptyTexture, Texture2D trailTexture, Texture2D powerUpTexture)
+        {
+            for (int x = 0; x < _columns; x++)
+            {
+                for (int y = 0; y < _rows; y++)
+                {
+                    Texture2D textureToDraw = emptyTexture;
+                    if (_cells[x, y] == CellType.Trail)
+                    {
+                        textureToDraw = trailTexture;
+                    }
+                    else if (_cells[x, y] == CellType.PowerUp)
+                    {
+                        textureToDraw = powerUpTexture;
+                    }
+                    spriteBatch.Draw(textureToDraw, new Rectangle(x * _cellSize, y * _cellSize, _cellSize, _cellSize), Color.White);
+                }
+            }
+        }
+
+    }
+}
