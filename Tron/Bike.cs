@@ -19,7 +19,7 @@ namespace Tron
     {
         private Point _position;
         private Direction _direction;
-        private Color _colour;
+        private Microsoft.Xna.Framework.Color _colour;
         private Keys _upKey, _downKey, _leftKey, _rightKey;
         private float _moveTimer;
         private float _moveInterval;
@@ -27,7 +27,7 @@ namespace Tron
         private Texture2D _sheet;
         private Texture2D _trail;
 
-        public Bike(Point start, Direction startDirection, Color colour, Keys up, Keys down, Keys left, Keys right)
+        public Bike(Point start, Direction startDirection, Microsoft.Xna.Framework.Color colour, Keys up, Keys down, Keys left, Keys right)
         {
             _position = start;
             _direction = startDirection;
@@ -68,17 +68,42 @@ namespace Tron
                 else if (direction == "left")
                     bike.X -= 1;
                 else if (direction == "right")
-                    bike.X += 1; 
+                    bike.X += 1;
                 moved = true;
                 _position = bike.ToPoint();
                 return moved;
+            }
+        }
 
         public void Draw(SpriteBatch spriteBatch, int cellSize)
         {
-            Rectangle source = new Rectangle( * cellSize, 0, cellSize, cellSize);
+            Rectangle source = new Rectangle(cellSize * cellSize, 0, cellSize, cellSize);
             spriteBatch.Draw(_sheet, _position.ToVector2() * cellSize, source, _colour);
         }
         public Point Position { get { return _position; } }
+
+        public bool Collision(List<Point> trail)
+        {
+            if (trail.Contains(_position))
+            {
+                _isAlive = false;
+                return true;
+            }
+            return false;
+        }
+
+        public void Reset(Point startPosition, Direction startDirection)
+        {
+            _position = startPosition;
+            _direction = startDirection;
+            _isAlive = true;
+        }  
+
+        
+
+        
+
+
 
 
 
