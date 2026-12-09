@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static Tron.Shared;
 
 namespace Tron
 {
@@ -68,16 +69,28 @@ namespace Tron
             }
             _cells[x, y] = CellType.PowerUp;
         }
-        public void Draw(SpriteBatch spriteBatch, Texture2D emptyTexture, Texture2D trailTexture, Texture2D powerUpTexture)
+        public void Draw(SpriteBatch spriteBatch,Texture2D floorTexture,Texture2D wallTexture, Texture2D trailTexture1, Texture2D trailTexture2, Texture2D powerUpTexture)
         {
             for (int x = 0; x < _columns; x++)
             {
                 for (int y = 0; y < _rows; y++)
                 {
-                    Texture2D textureToDraw = emptyTexture;
-                    if (_cells[x, y] == CellType.Trail)
+                    Texture2D textureToDraw = floorTexture;
+                    if (_cells[x,y] == CellType.Empty)
                     {
-                        textureToDraw = trailTexture;
+                        textureToDraw = floorTexture;
+                    }
+                    else if(_cells[x, y] == CellType.Wall)
+                    {
+                        textureToDraw = wallTexture;
+                    }
+                    else if (_cells[x, y] == CellType.Trail1)
+                    {
+                        textureToDraw = trailTexture1;
+                    }
+                    else if (_cells[x,y] == CellType.Trail2)
+                    {
+                        textureToDraw = trailTexture2;
                     }
                     else if (_cells[x, y] == CellType.PowerUp)
                     {

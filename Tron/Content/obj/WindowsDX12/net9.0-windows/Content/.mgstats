@@ -1,2 +1,5 @@
 Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Size,Build Seconds
-"C:/Users/szymo/source/repos/Tron/Tron/Content/Arial.spritefont","C:/Users/szymo/source/repos/Tron/Tron/Content/bin/WindowsDX12/Content/Arial.xnb","FontDescriptionProcessor","SpriteFontContent",507,37914,0.121077
+"C:/Users/15DiachukA/source/repos/Tron/Tron/Content/floor.png","C:/Users/15DiachukA/source/repos/Tron/Tron/Content/bin/WindowsDX12/Content/floor.xnb","TextureProcessor","Texture2DContent",521,1685,0.2434264
+"C:/Users/15DiachukA/source/repos/Tron/Tron/Content/power_gap.png","C:/Users/15DiachukA/source/repos/Tron/Tron/Content/bin/WindowsDX12/Content/power_gap.xnb","TextureProcessor","Texture2DContent",786,1685,0.0075524
+"C:/Users/15DiachukA/source/repos/Tron/Tron/Content/power_speed.png","C:/Users/15DiachukA/source/repos/Tron/Tron/Content/bin/WindowsDX12/Content/power_speed.xnb","TextureProcessor","Texture2DContent",856,1685,0.0047948
+"C:/Users/15DiachukA/source/repos/Tron/Tron/Content/wall.png","C:/Users/15DiachukA/source/repos/Tron/Tron/Content/bin/WindowsDX12/Content/wall.xnb","TextureProcessor","Texture2DContent",510,1685,0.0043997
