@@ -11,6 +11,7 @@ namespace Tron
         private Arena _arena = new Arena(20, 20);
         private CellType[,] _cells;
         private Texture2D _wallTexture, _trail1Texture, _trail2Texture, _powerUpTexture, _powerGapTexture, _floorTexture, _playerOneTexture, _playerTwoTexture;
+        Credits _credits;
         public static Content_Manager AllContent;
         private StartMenu _startMenu;
         private Settings _settings;
@@ -18,7 +19,9 @@ namespace Tron
         private bool settingsMenu;
         private MouseState previousMouseState;
         private Rectangle menuButtonRectangle;
-
+        Rectangle _creditsRectangle;
+        bool _creditsPlaying;
+        float _creditsTimer;
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -36,6 +39,7 @@ namespace Tron
 
             activeGame = false;
             settingsMenu = false;
+            _creditsPlaying = false;
 
             // Start button
             Vector2 startRectangleDimensions = new Vector2(200, 100);
@@ -46,9 +50,11 @@ namespace Tron
 
             // Shared settings / back button rectangle
             menuButtonRectangle = new Rectangle(10, 10, 100, 50);
+            _credits = new Credits();
 
             // Settings class
             _settings = new Settings(Window, 0.4f);
+            _creditsRectangle = new Rectangle(_graphics.PreferredBackBufferWidth - 10 - 100, _graphics.PreferredBackBufferHeight - 10 - 50, 100, 50);
 
             base.Initialize();
         }
@@ -83,10 +89,16 @@ namespace Tron
                 Rectangle mouseRectangle = new Rectangle(mouseState.X,mouseState.Y,1,1);
 
                 // Toggle settings menu
-                if (mouseRectangle.Intersects(menuButtonRectangle) &&
-                    !activeGame)
+                if (mouseRectangle.Intersects(menuButtonRectangle) && !activeGame && _creditsPlaying == false)
                 {
                     settingsMenu = !settingsMenu;
+                }
+                //turn on credits
+                if(mouseRectangle.Intersects(_creditsRectangle) && !activeGame)
+                {
+                    _creditsPlaying = !_creditsPlaying;
+                    _credits.startPosition = new Vector2(_graphics.PreferredBackBufferWidth/2, -50);
+                    _creditsTimer = 10;
                 }
             }
 
@@ -98,6 +110,15 @@ namespace Tron
                     previousMouseState,
                     keyboardState
                 );
+            }
+            //credits
+            if (_creditsPlaying)
+            {
+                _creditsTimer -= deltaTime;
+                if(_creditsTimer < 0)
+                {
+                    _creditsPlaying = false;
+                }
             }
             // MAIN MENU
             else if (!activeGame)
@@ -132,7 +153,12 @@ namespace Tron
             if (settingsMenu)
             {
                 _settings.Draw(_spriteBatch, _graphics, menuButtonRectangle);
-                
+
+            }
+            else if (_creditsPlaying)
+            {
+                _credits.Draw(_spriteBatch);
+                _spriteBatch.Draw(AllContent._pressMain_Menu, _creditsRectangle, Color.White);
             }
             else if (!activeGame || _startMenu.activeCountDown)
             {
@@ -142,6 +168,7 @@ namespace Tron
             {
                 // tron drawing logic goes here
             }
+            
 
             _spriteBatch.End();
 
