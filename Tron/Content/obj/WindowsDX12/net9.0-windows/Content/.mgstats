@@ -1,4 +1,7 @@
 Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Size,Build Seconds
+"C:/Users/szymo/source/repos/Tron/Tron/Content/floor.png","C:/Users/szymo/source/repos/Tron/Tron/Content/bin/WindowsDX12/Content/floor.xnb","TextureProcessor","Texture2DContent",521,1685,0.0663562
+"C:/Users/szymo/source/repos/Tron/Tron/Content/power_gap.png","C:/Users/szymo/source/repos/Tron/Tron/Content/bin/WindowsDX12/Content/power_gap.xnb","TextureProcessor","Texture2DContent",786,1685,0.003355
+"C:/Users/szymo/source/repos/Tron/Tron/Content/power_speed.png","C:/Users/szymo/source/repos/Tron/Tron/Content/bin/WindowsDX12/Content/power_speed.xnb","TextureProcessor","Texture2DContent",856,1685,0.0028149
 "C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/background_2.jpg","C:/Users/szymo/source/repos/Tron/Tron/Content/bin/WindowsDX12/Content/Szymons_Assets/background_2.xnb","TextureProcessor","Texture2DContent",18413,898501,0.1406503
 "C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/beep.wav","C:/Users/szymo/source/repos/Tron/Tron/Content/bin/WindowsDX12/Content/Szymons_Assets/beep.xnb","SoundEffectProcessor","SoundEffectContent",31852,31913,0.7732745
 "C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/futeristic_settings.jpg","C:/Users/szymo/source/repos/Tron/Tron/Content/bin/WindowsDX12/Content/Szymons_Assets/futeristic_settings.xnb","TextureProcessor","Texture2DContent",6774,518485,0.0363738
@@ -9,3 +12,4 @@ Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Siz
 "C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/SETTINGS (1) (1).png","C:/Users/szymo/source/repos/Tron/Tron/Content/bin/WindowsDX12/Content/Szymons_Assets/SETTINGS (1) (1).xnb","TextureProcessor","Texture2DContent",17823,141653,0.0108914
 "C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/settings.png","C:/Users/szymo/source/repos/Tron/Tron/Content/bin/WindowsDX12/Content/Szymons_Assets/settings.xnb","TextureProcessor","Texture2DContent",4665,16085,0.0017087
 "C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/TRON.png","C:/Users/szymo/source/repos/Tron/Tron/Content/bin/WindowsDX12/Content/Szymons_Assets/TRON.xnb","TextureProcessor","Texture2DContent",29566,3027445,0.149765
+"C:/Users/szymo/source/repos/Tron/Tron/Content/wall.png","C:/Users/szymo/source/repos/Tron/Tron/Content/bin/WindowsDX12/Content/wall.xnb","TextureProcessor","Texture2DContent",510,1685,0.00182

@@ -132,7 +132,7 @@ namespace Tron
             }
             else
             {
-                // tron drawing logic goes here
+                // gameplay drawing logic goes here
             }
 
             _spriteBatch.End();

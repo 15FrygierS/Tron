@@ -15,18 +15,13 @@ namespace Tron
         public Texture2D _pressSettings;
         public Texture2D _TronLable;
         public Texture2D _backGround;
-
         public SpriteFont _font;
-
         public SoundEffect _beep1;
         public SoundEffect _beep2;
-
         public Texture2D _settingsText;
         public Texture2D _settingsBox;
         public Texture2D _settingsBackground;
-
         public Texture2D _pressMain_Menu;
-
         public Content_Manager(ContentManager Content)
         {
             _pressPlay = Content.Load<Texture2D>("Szymons_assets/press_play");
