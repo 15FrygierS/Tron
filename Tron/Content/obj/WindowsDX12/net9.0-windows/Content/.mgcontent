@@ -4,6 +4,10 @@
   <Platform>WindowsDX12</Platform>
   <Config />
   <SourceFiles>
+    <File>C:/Users/szymo/source/repos/Tron/Tron/Content/floor.png</File>
+    <File>C:/Users/szymo/source/repos/Tron/Tron/Content/power_gap.png</File>
+    <File>C:/Users/szymo/source/repos/Tron/Tron/Content/power_speed.png</File>
+    <File>C:/Users/szymo/source/repos/Tron/Tron/Content/wall.png</File>
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/background_2.jpg</File>
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/beep.wav</File>
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/futeristic_settings.jpg</File>
@@ -16,6 +20,10 @@
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/TRON.png</File>
   </SourceFiles>
   <DestFiles>
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
