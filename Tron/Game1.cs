@@ -8,7 +8,7 @@ namespace Tron
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
-        private Arena _arena = new Arena(20, 20);
+        private Arena _arena = new Arena(40, 30);
         private CellType[,] _cells;
         private Texture2D _wallTexture, _trail1Texture, _trail2Texture, _powerUpTexture, _powerGapTexture, _floorTexture, _playerOneTexture, _playerTwoTexture;
         public static Content_Manager AllContent;
@@ -30,8 +30,6 @@ namespace Tron
 
         protected override void Initialize()
         {
-            _graphics.PreferredBackBufferHeight = 600;
-            _graphics.PreferredBackBufferWidth = 800;
             IsMouseVisible = true;
 
             activeGame = false;
@@ -58,8 +56,8 @@ namespace Tron
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _wallTexture = Content.Load<Texture2D>("wall");
             _floorTexture = Content.Load<Texture2D>("floor");
-            _powerGapTexture = Content.Load<Texture2D>("powerGap");
-            _powerUpTexture = Content.Load<Texture2D>("powerUp");
+            _powerGapTexture = Content.Load<Texture2D>("power_gap");
+            _powerUpTexture = Content.Load<Texture2D>("power_speed");
             // Load all assets
             AllContent = new Content_Manager(Content);
         }
