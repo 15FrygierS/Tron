@@ -58,8 +58,8 @@ namespace Tron
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _wallTexture = Content.Load<Texture2D>("wall");
             _floorTexture = Content.Load<Texture2D>("floor");
-            _powerGapTexture = Content.Load<Texture2D>("powerGap");
-            _powerUpTexture = Content.Load<Texture2D>("powerUp");
+            _powerGapTexture = Content.Load<Texture2D>("power_gap");
+            _powerUpTexture = Content.Load<Texture2D>("power_speed");
             // Load all assets
             AllContent = new Content_Manager(Content);
         }
