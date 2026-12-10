@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using static Tron.Shared; // uses Shared.cs (Role C) for enums and other shared code
 
 /* 
 *  20px cell size; 40x30 cells in arena; 800x600 window size
@@ -12,6 +13,7 @@ namespace Tron
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+        private CellType[,] _cells;
         private Arena arena = new Arena(40,30);
         private Texture2D floorTexture;
         private Texture2D wallTexture;
@@ -27,7 +29,6 @@ namespace Tron
 
         protected override void Initialize()
         {
-            // TODO: Add your initialization logic here
             _graphics.PreferredBackBufferWidth = 800;
             _graphics.PreferredBackBufferHeight = 600;
 
@@ -42,17 +43,20 @@ namespace Tron
             //trailTexture1 = Content.Load<Texture2D>("");
             //trailTexture2 = Content.Load<Texture2D>("");
             powerUpTexture = Content.Load<Texture2D>("power_speed");
-
-            // TODO: use this.Content to load your game content here - -
         }
 
         protected override void Update(GameTime gameTime)
         {
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
-
-            // TODO: Add your update logic here
-
+            if(Keyboard.GetState().IsKeyDown(Keys.Space))
+            {
+                arena.SpawnPowerUp();
+            }
+            if(Keyboard.GetState().IsKeyDown(Keys.R))
+            {
+                arena.Reset();
+            }
             base.Update(gameTime);
         }
 
