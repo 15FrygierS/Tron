@@ -15,7 +15,6 @@ namespace Tron
     internal class Arena
     {
         private int _cellSize = 20;
-        //private int _
         private CellType[,] _cells;
         private int _columns;
         private int _rows;
