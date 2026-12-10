@@ -4,6 +4,10 @@
   <Platform>Windows</Platform>
   <Config />
   <SourceFiles>
+    <File>C:/Users/15DiachukA/source/repos/Tron/Tron/Content/floor.png</File>
+    <File>C:/Users/15DiachukA/source/repos/Tron/Tron/Content/power_gap.png</File>
+    <File>C:/Users/15DiachukA/source/repos/Tron/Tron/Content/power_speed.png</File>
+    <File>C:/Users/15DiachukA/source/repos/Tron/Tron/Content/wall.png</File>
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/background_2.jpg</File>
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/beep.wav</File>
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/futeristic_settings.jpg</File>
