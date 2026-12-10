@@ -8,17 +8,42 @@ namespace Tron
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+        public static Content_Manager AllContent;
+        private StartMenu _startMenu;
+        private Settings _settings;
+        private bool activeGame;
+        private bool settingsMenu;
+        private MouseState previousMouseState;
+        private Rectangle menuButtonRectangle;
 
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
-            IsMouseVisible = true;
+
+            _graphics.PreferredBackBufferWidth = 800;
+            _graphics.PreferredBackBufferHeight = 600;
         }
 
         protected override void Initialize()
         {
-            // TODO: Add your initialization logic here
+            IsMouseVisible = true;
+
+            activeGame = false;
+            settingsMenu = false;
+
+            // Start button
+            Vector2 startRectangleDimensions = new Vector2(200, 100);
+
+            Rectangle startRectangle = new Rectangle((int)((_graphics.PreferredBackBufferWidth / 2) - (startRectangleDimensions.X / 2)), (int)((_graphics.PreferredBackBufferHeight / 2) - (startRectangleDimensions.Y / 2)), (int)startRectangleDimensions.X, (int)startRectangleDimensions.Y);
+
+            _startMenu = new StartMenu(startRectangle);
+
+            // Shared settings / back button rectangle
+            menuButtonRectangle = new Rectangle(10, 10, 100, 50);
+
+            // Settings class
+            _settings = new Settings(Window, 0.4f);
 
             base.Initialize();
         }
@@ -27,15 +52,65 @@ namespace Tron
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
 
-            // TODO: use this.Content to load your game content here
+            // Load all assets
+            AllContent = new Content_Manager(Content);
         }
 
         protected override void Update(GameTime gameTime)
         {
-            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
+            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed ||
+                Keyboard.GetState().IsKeyDown(Keys.Escape))
+            {
                 Exit();
+            }
 
-            // TODO: Add your update logic here
+            float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+            MouseState mouseState = Mouse.GetState();
+            KeyboardState keyboardState = Keyboard.GetState();
+
+            if (mouseState.LeftButton == ButtonState.Pressed &&
+                previousMouseState.LeftButton == ButtonState.Released)
+            {
+                Rectangle mouseRectangle = new Rectangle(mouseState.X,mouseState.Y,1,1);
+
+                // Toggle settings menu
+                if (mouseRectangle.Intersects(menuButtonRectangle) &&
+                    !activeGame)
+                {
+                    settingsMenu = !settingsMenu;
+                }
+            }
+
+            // SETTINGS MENU
+            if (settingsMenu)
+            {
+                _settings.settingsLogic(
+                    mouseState,
+                    previousMouseState,
+                    keyboardState
+                );
+            }
+            // MAIN MENU
+            else if (!activeGame)
+            {
+                activeGame = _startMenu.GameStarted(
+                    mouseState,
+                    previousMouseState
+                );
+            }
+            // COUNTDOWN
+            else if (_startMenu.activeCountDown)
+            {
+                _startMenu.CountDown(deltaTime);
+            }
+            // ACTUAL GAME
+            else
+            {
+                // gameplay will go here
+            }
+
+            previousMouseState = mouseState;
 
             base.Update(gameTime);
         }
@@ -44,7 +119,23 @@ namespace Tron
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
-            // TODO: Add your drawing code here
+            _spriteBatch.Begin();
+
+            if (settingsMenu)
+            {
+                _settings.Draw(_spriteBatch, _graphics, menuButtonRectangle);
+                
+            }
+            else if (!activeGame || _startMenu.activeCountDown)
+            {
+                _startMenu.Draw(_spriteBatch, activeGame, _graphics);
+            }
+            else
+            {
+                // tron drawing logic goes here
+            }
+
+            _spriteBatch.End();
 
             base.Draw(gameTime);
         }
