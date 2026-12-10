@@ -18,7 +18,7 @@ namespace Tron
     internal class Bike
     {
         private Point _position;
-        private Direction _direction;
+        private Direction _direction; // Direction will function once the shared enum is implemented. Currently it won't work as intended due to the lack of the enums being set.
         private Microsoft.Xna.Framework.Color _colour;
         private Keys _upKey, _downKey, _leftKey, _rightKey;
         private float _moveTimer;
@@ -61,7 +61,7 @@ namespace Tron
                 string direction = _direction.Movement(Keyboard.GetState());
                 Vector2 bike = _position.ToVector2();
 
-                if (direction == "up")
+                if (direction == "up")   // These will likely need to be changed to properly adjust the direction.
                     bike.Y -= 1;
                 else if (direction == "down")
                     bike.Y += 1;
