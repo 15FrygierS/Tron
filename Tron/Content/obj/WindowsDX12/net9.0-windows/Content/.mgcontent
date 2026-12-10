@@ -4,6 +4,20 @@
   <Platform>WindowsDX12</Platform>
   <Config />
   <SourceFiles>
+    <File>C:/Users/15DiachukA/source/repos/Tron/Tron/Content/floor.png</File>
+    <File>C:/Users/15DiachukA/source/repos/Tron/Tron/Content/power_gap.png</File>
+    <File>C:/Users/15DiachukA/source/repos/Tron/Tron/Content/power_speed.png</File>
+    <File>C:/Users/15DiachukA/source/repos/Tron/Tron/Content/wall.png</File>
+    <File>C:/Users/15DiachukA/source/repos/Tron/Tron/Content/Szymons_Assets/background_2.jpg</File>
+    <File>C:/Users/15DiachukA/source/repos/Tron/Tron/Content/Szymons_Assets/beep.wav</File>
+    <File>C:/Users/15DiachukA/source/repos/Tron/Tron/Content/Szymons_Assets/futeristic_settings.jpg</File>
+    <File>C:/Users/15DiachukA/source/repos/Tron/Tron/Content/Szymons_Assets/main_menu.png</File>
+    <File>C:/Users/15DiachukA/source/repos/Tron/Tron/Content/Szymons_Assets/MicrowaveBeep.wav</File>
+    <File>C:/Users/15DiachukA/source/repos/Tron/Tron/Content/Szymons_Assets/new_settingsBox.png</File>
+    <File>C:/Users/15DiachukA/source/repos/Tron/Tron/Content/Szymons_Assets/press_play.png</File>
+    <File>C:/Users/15DiachukA/source/repos/Tron/Tron/Content/Szymons_Assets/SETTINGS (1) (1).png</File>
+    <File>C:/Users/15DiachukA/source/repos/Tron/Tron/Content/Szymons_Assets/settings.png</File>
+    <File>C:/Users/15DiachukA/source/repos/Tron/Tron/Content/Szymons_Assets/TRON.png</File>
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/floor.png</File>
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/power_gap.png</File>
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/power_speed.png</File>
