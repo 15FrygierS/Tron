@@ -8,7 +8,7 @@ namespace Tron
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
-        private Arena _arena = new Arena(20, 20);
+        private Arena _arena = new Arena(40, 30);
         private CellType[,] _cells;
         private Texture2D _wallTexture, _trail1Texture, _trail2Texture, _powerUpTexture, _powerGapTexture, _floorTexture, _playerOneTexture, _playerTwoTexture;
         Credits _credits;
@@ -33,8 +33,6 @@ namespace Tron
 
         protected override void Initialize()
         {
-            _graphics.PreferredBackBufferHeight = 600;
-            _graphics.PreferredBackBufferWidth = 800;
             IsMouseVisible = true;
 
             activeGame = false;
