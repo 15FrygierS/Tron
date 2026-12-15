@@ -13,16 +13,17 @@ namespace Tron
 
         }
 
-        public void Draw(SpriteBatch _spriteBatch)
+        public void Draw(SpriteBatch _spriteBatch, GraphicsDeviceManager _graphics)
         {
+            _spriteBatch.Draw(Game1.AllContent._credits_background, new Rectangle(0, 0, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight), Color.White);
             _spriteBatch.DrawString(
                     Game1.AllContent._font,
                     $"Programmers",
-                    new Vector2(startPosition.X, startPosition.Y),
+                    new Vector2(startPosition.X - 50, startPosition.Y),
                     Color.White,
                     0f,
                     Vector2.Zero,
-                    0.7f,
+                    1.5f,
                     SpriteEffects.None,
                     0f
                 );

@@ -26,6 +26,13 @@ namespace Tron
         public Texture2D _settingsBackground;
 
         public Texture2D _pressMain_Menu;
+        public Texture2D _pressCredits;
+        public Texture2D _wall;
+        public Texture2D _floor;
+        public Texture2D _power_gap;
+        public Texture2D _power_speed;
+        public Texture2D _credits_background;
+        public SoundEffect _creditsMusic;
 
         public Content_Manager(ContentManager Content)
         {
@@ -46,6 +53,15 @@ namespace Tron
             _settingsText = Content.Load<Texture2D>("Szymons_assets/SETTINGS (1) (1)");
             _settingsBox = Content.Load<Texture2D>("Szymons_assets/new_settingsBox");
             _settingsBackground = Content.Load<Texture2D>("Szymons_assets/futeristic_settings");
+            _pressCredits = Content.Load<Texture2D>("Szymons_assets/press_credits");
+
+            _wall = Content.Load<Texture2D>("wall");
+            _floor = Content.Load<Texture2D>("floor");
+            _power_gap = Content.Load<Texture2D>("power_gap");
+            _power_speed = Content.Load<Texture2D>("power_speed");
+
+            _credits_background = Content.Load<Texture2D>("Szymons_assets/_creditsBackground");
+            _creditsMusic = Content.Load<SoundEffect>("Szymons_assets/Adobe-Express-2022-05-18_-_Fire_Emblem_-_www.FesliyanStudios.com");
         }
     }
 }

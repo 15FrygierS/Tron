@@ -23,7 +23,7 @@ namespace Tron
             activeCountDown = false;
         }
 
-        public void Draw(SpriteBatch _spriteBatch, bool gameActive, GraphicsDeviceManager _graphics)
+        public void Draw(SpriteBatch _spriteBatch, bool gameActive, GraphicsDeviceManager _graphics, Rectangle _creditsRectangle)
         {
             if (activeCountDown == false)
             {
@@ -34,6 +34,7 @@ namespace Tron
             if (gameActive == false)
             {
                 _spriteBatch.Draw(Game1.AllContent._pressPlay, _startRectangle, Color.White);
+                _spriteBatch.Draw(Game1.AllContent._pressCredits, _creditsRectangle, Color.White);
 
                 _spriteBatch.Draw(Game1.AllContent._pressSettings, new Rectangle(10, 10, 100, 50), Color.White);
             }

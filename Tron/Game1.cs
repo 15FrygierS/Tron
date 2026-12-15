@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using static Tron.Shared;
@@ -22,6 +23,13 @@ namespace Tron
         Rectangle _creditsRectangle;
         bool _creditsPlaying;
         float _creditsTimer;
+
+        float _powerup_counter;
+        float _powerup_spawntime;
+        float _creditsMusicTimer;
+        float _creditsMusicLength;
+        bool _creditsMusicPlaying;
+        SoundEffectInstance _creditsMusicInstance;
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -34,6 +42,8 @@ namespace Tron
         protected override void Initialize()
         {
             IsMouseVisible = true;
+
+            AllContent = new Content_Manager(Content);
 
             activeGame = false;
             settingsMenu = false;
@@ -53,6 +63,14 @@ namespace Tron
             // Settings class
             _settings = new Settings(Window, 0.4f);
             _creditsRectangle = new Rectangle(_graphics.PreferredBackBufferWidth - 10 - 100, _graphics.PreferredBackBufferHeight - 10 - 50, 100, 50);
+            _powerup_spawntime = 5;
+            _powerup_counter = 0;
+
+            _creditsMusicTimer = 0;
+            _creditsMusicLength = 15;
+            _creditsMusicPlaying = false;
+            _creditsMusicInstance = AllContent._creditsMusic.CreateInstance();
+
 
             base.Initialize();
         }
@@ -60,12 +78,7 @@ namespace Tron
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-            _wallTexture = Content.Load<Texture2D>("wall");
-            _floorTexture = Content.Load<Texture2D>("floor");
-            _powerGapTexture = Content.Load<Texture2D>("power_gap");
-            _powerUpTexture = Content.Load<Texture2D>("power_speed");
             // Load all assets
-            AllContent = new Content_Manager(Content);
         }
 
         protected override void Update(GameTime gameTime)
@@ -95,8 +108,9 @@ namespace Tron
                 if(mouseRectangle.Intersects(_creditsRectangle) && !activeGame)
                 {
                     _creditsPlaying = !_creditsPlaying;
-                    _credits.startPosition = new Vector2(_graphics.PreferredBackBufferWidth/2, -50);
-                    _creditsTimer = 10;
+                    _credits.startPosition = new Vector2(_graphics.PreferredBackBufferWidth/2 - 75, -50);
+                    _creditsTimer = 15;
+
                 }
             }
 
@@ -117,6 +131,11 @@ namespace Tron
                 {
                     _creditsPlaying = false;
                 }
+                if (!_creditsMusicPlaying)
+                {
+                    _creditsMusicPlaying = true;
+                    _creditsMusicInstance.Play();
+                }
             }
             // MAIN MENU
             else if (!activeGame)
@@ -125,6 +144,10 @@ namespace Tron
                     mouseState,
                     previousMouseState
                 );
+                if (_creditsMusicPlaying)
+                {
+                    _creditsMusicInstance.Stop();
+                }
             }
             // COUNTDOWN
             else if (_startMenu.activeCountDown)
@@ -134,6 +157,12 @@ namespace Tron
             // ACTUAL GAME
             else
             {
+                _powerup_counter += deltaTime;
+                if(_powerup_counter > _powerup_spawntime)
+                {
+                    _powerup_counter = 0;
+                    _arena.SpawnPowerUp();
+                }
                 // gameplay will go here
             }
 
@@ -155,16 +184,18 @@ namespace Tron
             }
             else if (_creditsPlaying)
             {
-                _credits.Draw(_spriteBatch);
+                _credits.Draw(_spriteBatch, _graphics);
                 _spriteBatch.Draw(AllContent._pressMain_Menu, _creditsRectangle, Color.White);
             }
             else if (!activeGame || _startMenu.activeCountDown)
             {
-                _startMenu.Draw(_spriteBatch, activeGame, _graphics);
+                _arena.Draw(_spriteBatch, AllContent._floor, AllContent._wall, AllContent._pressCredits, AllContent._pressCredits, AllContent._power_speed);
+                _startMenu.Draw(_spriteBatch, activeGame, _graphics, _creditsRectangle);
             }
             else
             {
                 // tron drawing logic goes here
+                _arena.Draw(_spriteBatch, AllContent._floor, AllContent._wall, AllContent._pressCredits, AllContent._pressCredits, AllContent._power_speed);
             }
             
 
