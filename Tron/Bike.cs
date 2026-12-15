@@ -12,6 +12,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Point = Microsoft.Xna.Framework.Point;
 using Rectangle = Microsoft.Xna.Framework.Rectangle;
+using static Tron.Shared;
 
 namespace Tron
 {
@@ -45,34 +46,34 @@ namespace Tron
         {
             bool moved = false;
             if (keys.IsKeyDown(_downKey))
-                _direction = "down";
+                _direction = Direction.Down;
             else if (keys.IsKeyDown(_upKey))
-                _direction = "up";
+                _direction = Direction.Up;
             else if (keys.IsKeyDown(_leftKey))
-                _direction = "left";
+                _direction = Direction.Left;
             else if (keys.IsKeyDown(_rightKey))
-                _direction = "right";
+                _direction = Direction.Right;
 
             float deltatime = (float)gameTime.ElapsedGameTime.TotalSeconds;
             _moveTimer += deltatime;
             if (_moveTimer >= _moveInterval)
             {
                 _moveTimer -= _moveInterval;
-                string direction = _direction.Movement(Keyboard.GetState());
                 Vector2 bike = _position.ToVector2();
 
-                if (direction == "up")   // These will likely need to be changed to properly adjust the direction.
+                if (_direction == Direction.Up)   // These will likely need to be changed to properly adjust the direction.
                     bike.Y -= 1;
-                else if (direction == "down")
+                else if (_direction == Direction.Down)
                     bike.Y += 1;
-                else if (direction == "left")
+                else if (_direction == Direction.Left)
                     bike.X -= 1;
-                else if (direction == "right")
+                else if (_direction == Direction.Right)
                     bike.X += 1;
                 moved = true;
                 _position = bike.ToPoint();
-                return moved;
+                
             }
+            return moved;
         }
 
         public void Draw(SpriteBatch spriteBatch, int cellSize)
@@ -98,19 +99,8 @@ namespace Tron
             _direction = startDirection;
             _isAlive = true;
         }  
-
-        
-
-        
-
-
-
-
-
-
-
     }
 
-        } // Not completely done, and definitely requires plenty of fixing.
+} // Not completely done, and definitely requires plenty of fixing.
    
 
