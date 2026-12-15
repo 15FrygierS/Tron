@@ -79,20 +79,6 @@
 /processorParam:Version=3.8.5.1
 /build:Szymons_Assets/Adobe-Express-2022-05-18_-_Fire_Emblem_-_www.FesliyanStudios.com.wav
 
-#begin Szymons_Assets/Adobe-Express-2022-05-18_-_Fire_Emblem_-_www.FesliyanStudios.com.wav
-/importer:WavImporter
-/processor:SoundEffectProcessor
-/processorParam:Quality=Best
-/processorParam:Version=3.8.5.1
-/build:Szymons_Assets/Adobe-Express-2022-05-18_-_Fire_Emblem_-_www.FesliyanStudios.com.wav
-
-#begin Szymons_Assets/Adobe-Express-2022-05-18_-_Fire_Emblem_-_www.FesliyanStudios.com.wav
-/importer:WavImporter
-/processor:SoundEffectProcessor
-/processorParam:Quality=Best
-/processorParam:Version=3.8.5.1
-/build:Szymons_Assets/Adobe-Express-2022-05-18_-_Fire_Emblem_-_www.FesliyanStudios.com.wav
-
 #begin Szymons_Assets/background_2.jpg
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -159,6 +145,32 @@
 /processorParam:Version=3.8.5.1
 /build:Szymons_Assets/new_settingsBox.png
 
+#begin Szymons_Assets/Player 1 Wins-Photoroom.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Szymons_Assets/Player 1 Wins-Photoroom.png
+
+#begin Szymons_Assets/Player 2 Wins-Photoroom.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Szymons_Assets/Player 2 Wins-Photoroom.png
+
 #begin Szymons_Assets/press_credits.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -184,6 +196,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Szymons_Assets/press_play.png
+
+#begin Szymons_Assets/press_restart.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Szymons_Assets/press_restart.png
 
 #begin Szymons_Assets/SETTINGS (1) (1).png
 /importer:TextureImporter

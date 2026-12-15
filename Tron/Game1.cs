@@ -23,13 +23,20 @@ namespace Tron
         Rectangle _creditsRectangle;
         bool _creditsPlaying;
         float _creditsTimer;
-
         float _powerup_counter;
         float _powerup_spawntime;
-        float _creditsMusicTimer;
-        float _creditsMusicLength;
         bool _creditsMusicPlaying;
         SoundEffectInstance _creditsMusicInstance;
+        public Bike _player1;
+        public Bike _player2;
+        bool player1win;
+        bool player2win;
+        Rectangle restartRec;
+        Rectangle winTextRec;
+        Point winTextDimensions;
+        Point player1StartPos;
+        Point player2StartPos;
+        
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -54,7 +61,7 @@ namespace Tron
 
             Rectangle startRectangle = new Rectangle((int)((_graphics.PreferredBackBufferWidth / 2) - (startRectangleDimensions.X / 2)), (int)((_graphics.PreferredBackBufferHeight / 2) - (startRectangleDimensions.Y / 2)), (int)startRectangleDimensions.X, (int)startRectangleDimensions.Y);
 
-            _startMenu = new StartMenu(startRectangle);
+            
 
             // Shared settings / back button rectangle
             menuButtonRectangle = new Rectangle(10, 10, 100, 50);
@@ -66,11 +73,21 @@ namespace Tron
             _powerup_spawntime = 5;
             _powerup_counter = 0;
 
-            _creditsMusicTimer = 0;
-            _creditsMusicLength = 15;
             _creditsMusicPlaying = false;
             _creditsMusicInstance = AllContent._creditsMusic.CreateInstance();
 
+            player1StartPos = new Point(0, 15);
+            player2StartPos = new Point(39, 15);
+
+            _player1 = new Bike(player1StartPos, Direction.Right, Color.White, Keys.W, Keys.S, Keys.A, Keys.D);
+            _player2 = new Bike(player2StartPos, Direction.Left, Color.White, Keys.I, Keys.K, Keys.J, Keys.L);
+            player1win = false;
+            player2win = false;
+            restartRec = new Rectangle((_graphics.PreferredBackBufferWidth / 2) - 100, (_graphics.PreferredBackBufferHeight / 2) - 50, 200, 100);
+            winTextDimensions = new Point(400, 200);
+            winTextRec = new Rectangle((_graphics.PreferredBackBufferWidth / 2) - (winTextDimensions.X / 2), (_graphics.PreferredBackBufferHeight / 4) - (winTextDimensions.Y), winTextDimensions.X, winTextDimensions.Y);
+
+            _startMenu = new StartMenu(startRectangle, this, _settings);
 
             base.Initialize();
         }
@@ -93,11 +110,11 @@ namespace Tron
 
             MouseState mouseState = Mouse.GetState();
             KeyboardState keyboardState = Keyboard.GetState();
+            Rectangle mouseRectangle = new Rectangle(mouseState.X, mouseState.Y, 1, 1);
 
             if (mouseState.LeftButton == ButtonState.Pressed &&
                 previousMouseState.LeftButton == ButtonState.Released)
             {
-                Rectangle mouseRectangle = new Rectangle(mouseState.X,mouseState.Y,1,1);
 
                 // Toggle settings menu
                 if (mouseRectangle.Intersects(menuButtonRectangle) && !activeGame && _creditsPlaying == false)
@@ -147,6 +164,7 @@ namespace Tron
                 if (_creditsMusicPlaying)
                 {
                     _creditsMusicInstance.Stop();
+                    _creditsMusicPlaying = false;
                 }
             }
             // COUNTDOWN
@@ -154,16 +172,64 @@ namespace Tron
             {
                 _startMenu.CountDown(deltaTime);
             }
+            // WIN SCREENS
+            else if(player1win || player2win)
+            {
+                if (mouseRectangle.Intersects(restartRec) && mouseState.LeftButton == ButtonState.Pressed &&
+                previousMouseState.LeftButton == ButtonState.Released)
+                {
+                    Restart();
+                }
+            }
             // ACTUAL GAME
             else
             {
                 _powerup_counter += deltaTime;
-                if(_powerup_counter > _powerup_spawntime)
+
+               
+
+                if (_powerup_counter > _powerup_spawntime)
                 {
                     _powerup_counter = 0;
                     _arena.SpawnPowerUp();
                 }
-                // gameplay will go here
+                
+                Bike tempPlayer1Pos = new Bike(_player1);
+                
+                bool player1moved = tempPlayer1Pos.Update(gameTime, Keyboard.GetState());
+                if (player1moved)
+                {
+                    if (!(_arena.IsSafe(tempPlayer1Pos._position) && !tempPlayer1Pos.Collision(_arena.trailList)))
+                    {
+                        player2win = true;
+                    }
+                }
+                
+
+
+                Bike tempPlayer2Pos = new Bike(_player2);
+                bool player2moved = tempPlayer2Pos.Update(gameTime, Keyboard.GetState());
+
+                if (player2moved)
+                {
+                    if (!(_arena.IsSafe(tempPlayer2Pos._position) && !tempPlayer2Pos.Collision(_arena.trailList)))
+                    {
+                        player1win = true;
+                    }
+                }
+
+                if(!player1win && !player2win)
+                {
+                    _arena.MarkTrail(_player1._position, CellType.Trail1);
+                    _arena.MarkTrail(_player2._position, CellType.Trail2);
+                }
+
+
+
+
+                _player1.PlayerPositionUpdates(tempPlayer1Pos);
+                _player2.PlayerPositionUpdates(tempPlayer2Pos);
+
             }
 
             previousMouseState = mouseState;
@@ -176,32 +242,77 @@ namespace Tron
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
             _spriteBatch.Begin();
-
+            //SETTINGS DRAWRING
             if (settingsMenu)
             {
                 _settings.Draw(_spriteBatch, _graphics, menuButtonRectangle);
 
             }
+            //CREDITS DRAWRING
             else if (_creditsPlaying)
             {
                 _credits.Draw(_spriteBatch, _graphics);
                 _spriteBatch.Draw(AllContent._pressMain_Menu, _creditsRectangle, Color.White);
             }
+            //MENU DRAWRING
+            else if (!activeGame)
+            {
+                _startMenu.Draw(_spriteBatch, activeGame, _graphics, _creditsRectangle);
+            }
+            //tie drawring
+            else if(player1win && player2win)
+            {
+                _spriteBatch.Draw(AllContent._backGround, new Rectangle(0, 0, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight), Color.White);
+                _spriteBatch.Draw(AllContent._pressRestart, restartRec, Color.White);
+            }
+            //PLAYER 1 WIN SCREEN DRAWRING
+            else if (player1win)
+            {
+                _spriteBatch.Draw(AllContent._backGround, new Rectangle(0, 0, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight), Color.White);
+                _spriteBatch.Draw(AllContent._player1winsText, winTextRec, Color.White);
+                _spriteBatch.Draw(AllContent._pressRestart, restartRec, Color.White);
+            }
+            //PLAYER 2 WIN SCREEN DRAWRING
+            else if (player2win)
+            {
+                _spriteBatch.Draw(AllContent._backGround, new Rectangle(0, 0, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight), Color.White);
+                _spriteBatch.Draw(AllContent._player2winsText, winTextRec, Color.White);
+                _spriteBatch.Draw(AllContent._pressRestart, restartRec, Color.White);
+            }
+            //COUNTDOWN DRAWRING
             else if (!activeGame || _startMenu.activeCountDown)
             {
                 _arena.Draw(_spriteBatch, AllContent._floor, AllContent._wall, AllContent._pressCredits, AllContent._pressCredits, AllContent._power_speed);
                 _startMenu.Draw(_spriteBatch, activeGame, _graphics, _creditsRectangle);
+                _player1.Draw(_spriteBatch, 20);
+                _player2.Draw(_spriteBatch, 20);
             }
+            //GAMEPLAY DRAWRING
             else
             {
-                // tron drawing logic goes here
                 _arena.Draw(_spriteBatch, AllContent._floor, AllContent._wall, AllContent._pressCredits, AllContent._pressCredits, AllContent._power_speed);
+                _player1.Draw(_spriteBatch, 20);
+                _player2.Draw(_spriteBatch, 20);
             }
             
 
             _spriteBatch.End();
 
             base.Draw(gameTime);
+        }
+
+        public void Restart()
+        {
+            player1win = false;
+            player2win = false;
+            _player1 = new Bike(player1StartPos, Direction.Right, Color.White, Keys.W, Keys.S, Keys.A, Keys.D);
+            _player1._moveInterval = _settings.tickspeed;
+            _player2 = new Bike(player2StartPos, Direction.Left, Color.White, Keys.I, Keys.K, Keys.J, Keys.L);
+            _player2._moveInterval = _settings.tickspeed;
+            _arena = new Arena(40, 30);
+            _startMenu.activeCountDown = true;
+            _startMenu.countDown = 3;
+            _startMenu._beepTimer = 3;
         }
     }
 }

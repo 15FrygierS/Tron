@@ -19,12 +19,14 @@ namespace Tron
         private int _columns;
         private int _rows;
         private Random _random = new Random();
+        public List<Point> trailList;
 
         public Arena(int columns, int rows)
         {
             _columns = columns;
             _rows = rows;
             _cells = new CellType[columns, rows];
+            trailList = new List<Point>();
             Reset();
         }
         public void Reset()
@@ -39,7 +41,7 @@ namespace Tron
         }
         public bool IsSafe(Point cell)
         {
-            if (cell.X < 0 || cell.X >= _columns || cell.Y < 0 || cell.Y >= _rows || (_cells[cell.X, cell.Y] != CellType.Empty && _cells[cell.X, cell.Y] != CellType.PowerUp))
+            if (cell.X < 0 || cell.X >= _columns || cell.Y < 0 || cell.Y >= _rows )   
             {
                 return false;
             }
@@ -48,6 +50,7 @@ namespace Tron
         public void MarkTrail(Point cell, CellType owner)
         {
             _cells[cell.X, cell.Y] = owner;
+            trailList.Add(cell);
         }
 
         public void SpawnPowerUp()

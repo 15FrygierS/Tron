@@ -8,17 +8,19 @@ namespace Tron
     internal class StartMenu
     {
         Rectangle _startRectangle;
-        float _beepTimer;
-        float countDown;
-
+        public float _beepTimer;
+        public float countDown;
         public bool activeCountDown;
-
-        public StartMenu(Rectangle startRectangle)
+        Game1 game;
+        Settings settings;
+        public StartMenu(Rectangle startRectangle, Game1 _game, Settings _settings)
         {
             _startRectangle = startRectangle;
 
             _beepTimer = 3f;
             countDown = 3f;
+            game = _game;
+            settings = _settings;
 
             activeCountDown = false;
         }
@@ -66,6 +68,9 @@ namespace Tron
                 if (mouseRectangle.Intersects(_startRectangle))
                 {
                     activeCountDown = true;
+                    game._player1._moveInterval = settings.tickspeed;
+                    game._player2._moveInterval = settings.tickspeed;
+                    
                     return true;
                 }
             }

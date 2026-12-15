@@ -10,20 +10,20 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
+using static Tron.Shared;
 using Point = Microsoft.Xna.Framework.Point;
 using Rectangle = Microsoft.Xna.Framework.Rectangle;
-using static Tron.Shared;
 
 namespace Tron
 {
-    internal class Bike
+    public class Bike
     {
-        private Point _position;
+        public Point _position;
         private Direction _direction; // Direction will function once the shared enum is implemented. Currently it won't work as intended due to the lack of the enums being set.
         private Microsoft.Xna.Framework.Color _colour;
         private Keys _upKey, _downKey, _leftKey, _rightKey;
         private float _moveTimer;
-        private float _moveInterval;
+        public float _moveInterval;
         private bool _isAlive;
         private Texture2D _sheet;
         private Texture2D _trail;
@@ -38,8 +38,30 @@ namespace Tron
             _leftKey = left;
             _rightKey = right;
             _moveTimer = 0f;
-            _moveInterval = 0.4f; // Adjust this value to control the speed of the bike
             _isAlive = true;
+        }
+
+        public Bike(Bike player)
+        {
+            _position = player._position;
+            _direction = player._direction;
+            _upKey = player._upKey;
+            _downKey = player._downKey;
+            _leftKey = player._leftKey;
+            _rightKey = player._rightKey;
+            _moveTimer = player._moveTimer;
+            _moveInterval = player._moveInterval;
+        }
+        public void PlayerPositionUpdates(Bike tempPosition)
+        {
+            _position = tempPosition._position;
+            _direction = tempPosition._direction;
+            _upKey = tempPosition._upKey;
+            _downKey = tempPosition._downKey;
+            _leftKey = tempPosition._leftKey;
+            _rightKey = tempPosition._rightKey;
+            _moveTimer = tempPosition._moveTimer;
+            _moveInterval = tempPosition._moveInterval;
         }
 
         public bool Update(GameTime gameTime, KeyboardState keys)
@@ -79,17 +101,19 @@ namespace Tron
         public void Draw(SpriteBatch spriteBatch, int cellSize)
         {
             Rectangle source = new Rectangle(cellSize * cellSize, 0, cellSize, cellSize);
-            spriteBatch.Draw(_sheet, _position.ToVector2() * cellSize, source, _colour);
+            spriteBatch.Draw(Game1.AllContent._pressPlay, _position.ToVector2() * cellSize, source, _colour);
         }
         public Point Position { get { return _position; } }
 
         public bool Collision(List<Point> trail)
         {
-            if (trail.Contains(_position))
-            {
-                _isAlive = false;
-                return true;
-            }
+
+             if (trail.Contains(_position))
+                {
+                    _isAlive = false;
+                    return true;
+                }
+
             return false;
         }
 

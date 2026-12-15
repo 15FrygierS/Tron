@@ -18,7 +18,7 @@ using Microsoft.Xna.Framework.Content;
 
 namespace Tron
 {
-    internal class Shared
+    public class Shared
     {
         public enum Direction { Up, Down, Left, Right }
         public enum CellType { Empty, Wall, Trail1, Trail2, PowerUp }
@@ -28,7 +28,5 @@ namespace Tron
         public void Update(GameTime gameTime) { }
         public void Draw(SpriteBatch spriteBatch) { }
 
-        //grid position is a Point(x,y) where x is the column and y is the row
-        Point start = new Point(5, 15);
     }
 }
