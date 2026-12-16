@@ -337,7 +337,7 @@ namespace Tron
             player2win = false;
             _player1 = new Bike(player1StartPos, Direction.Right, Color.White, Keys.W, Keys.S, Keys.A, Keys.D, AllContent._player1Texture);
             _player1._moveInterval = _settings.tickspeed;
-            _player2 = new Bike(player2StartPos, Direction.Left, Color.White, Keys.I, Keys.K, Keys.J, Keys.L, AllContent._player1Texture);
+            _player2 = new Bike(player2StartPos, Direction.Left, Color.White, Keys.I, Keys.K, Keys.J, Keys.L, AllContent._player2Texture);
             _player2._moveInterval = _settings.tickspeed;
             _arena = new Arena(40, 30);
             _startMenu.activeCountDown = true;
