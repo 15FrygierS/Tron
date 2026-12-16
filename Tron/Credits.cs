@@ -29,7 +29,7 @@ namespace Tron
                 );
             _spriteBatch.DrawString(
                     Game1.AllContent._font,
-                    $"Artem",
+                    $"Szymon",
                     new Vector2(startPosition.X, startPosition.Y- 50),
                     Color.White,
                     0f,
@@ -40,7 +40,7 @@ namespace Tron
                 );
             _spriteBatch.DrawString(
                     Game1.AllContent._font,
-                    $"Szymon",
+                    $"Artem",
                     new Vector2(startPosition.X, startPosition.Y- 100),
                     Color.White,
                     0f,
