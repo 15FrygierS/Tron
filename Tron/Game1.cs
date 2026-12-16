@@ -11,7 +11,6 @@ namespace Tron
         private SpriteBatch _spriteBatch;
         private Arena _arena = new Arena(40, 30);
         private CellType[,] _cells;
-        private Texture2D _wallTexture, _trail1Texture, _trail2Texture, _powerUpTexture, _powerGapTexture, _floorTexture, _playerOneTexture, _playerTwoTexture;
         Credits _credits;
         public static Content_Manager AllContent;
         private StartMenu _startMenu;
@@ -70,7 +69,7 @@ namespace Tron
             // Settings class
             _settings = new Settings(Window, 0.4f);
             _creditsRectangle = new Rectangle(_graphics.PreferredBackBufferWidth - 10 - 100, _graphics.PreferredBackBufferHeight - 10 - 50, 100, 50);
-            _powerup_spawntime = 5;
+            _powerup_spawntime = 3;
             _powerup_counter = 0;
 
             _creditsMusicPlaying = false;
@@ -203,8 +202,15 @@ namespace Tron
                     {
                         player2win = true;
                     }
+                    else
+                    {
+                        if (_arena.powerupList.Contains(tempPlayer1Pos._position))
+                        {
+                            tempPlayer1Pos._moveInterval = (float)(_settings.tickspeed * 0.5);
+                            tempPlayer1Pos.powerUpTimer = 5;
+                        }
+                    }
                 }
-                
 
 
                 Bike tempPlayer2Pos = new Bike(_player2);
@@ -216,20 +222,44 @@ namespace Tron
                     {
                         player1win = true;
                     }
+                    else
+                    {
+                        if (_arena.powerupList.Contains(tempPlayer2Pos._position))
+                        {
+                            tempPlayer2Pos._moveInterval = (float)(_settings.tickspeed * 0.5);
+                            tempPlayer2Pos.powerUpTimer = 5;
+                        }
+                    }
                 }
 
-                if(!player1win && !player2win)
+                
+
+                if (!player1win && !player2win)
                 {
                     _arena.MarkTrail(_player1._position, CellType.Trail1);
                     _arena.MarkTrail(_player2._position, CellType.Trail2);
                 }
 
-
-
-
                 _player1.PlayerPositionUpdates(tempPlayer1Pos);
                 _player2.PlayerPositionUpdates(tempPlayer2Pos);
 
+                if (_player1.powerUpTimer > 0)
+                {
+                    _player1.powerUpTimer -= deltaTime;
+                }
+                else
+                {
+                    _player1._moveInterval = _settings.tickspeed;
+                }
+
+                if (_player2.powerUpTimer > 0)
+                {
+                    _player2.powerUpTimer -= deltaTime;
+                }
+                else
+                {
+                    _player2._moveInterval = _settings.tickspeed;
+                }
             }
 
             previousMouseState = mouseState;

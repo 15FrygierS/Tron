@@ -19,7 +19,8 @@ namespace Tron
     public class Bike
     {
         public Point _position;
-        private Direction _direction; // Direction will function once the shared enum is implemented. Currently it won't work as intended due to the lack of the enums being set.
+        private Direction _direction;
+        public Direction _tempDirection; // needed to prevent the character from going back on their own trail
         private Microsoft.Xna.Framework.Color _colour;
         private Keys _upKey, _downKey, _leftKey, _rightKey;
         private float _moveTimer;
@@ -27,6 +28,7 @@ namespace Tron
         private bool _isAlive;
         private Texture2D _sheet;
         private Texture2D _trail;
+        public float powerUpTimer;
 
         public Bike(Point start, Direction startDirection, Microsoft.Xna.Framework.Color colour, Keys up, Keys down, Keys left, Keys right)
         {
@@ -51,6 +53,8 @@ namespace Tron
             _rightKey = player._rightKey;
             _moveTimer = player._moveTimer;
             _moveInterval = player._moveInterval;
+            powerUpTimer = player.powerUpTimer;
+            _tempDirection = player._tempDirection;
         }
         public void PlayerPositionUpdates(Bike tempPosition)
         {
@@ -62,19 +66,21 @@ namespace Tron
             _rightKey = tempPosition._rightKey;
             _moveTimer = tempPosition._moveTimer;
             _moveInterval = tempPosition._moveInterval;
+            powerUpTimer = tempPosition.powerUpTimer;
+            _tempDirection = tempPosition._tempDirection;
         }
 
         public bool Update(GameTime gameTime, KeyboardState keys)
         {
             bool moved = false;
             if (keys.IsKeyDown(_downKey))
-                _direction = Direction.Down;
+                _tempDirection = Direction.Down;
             else if (keys.IsKeyDown(_upKey))
-                _direction = Direction.Up;
+                _tempDirection = Direction.Up;
             else if (keys.IsKeyDown(_leftKey))
-                _direction = Direction.Left;
+                _tempDirection = Direction.Left;
             else if (keys.IsKeyDown(_rightKey))
-                _direction = Direction.Right;
+                _tempDirection = Direction.Right;
 
             float deltatime = (float)gameTime.ElapsedGameTime.TotalSeconds;
             _moveTimer += deltatime;
@@ -83,14 +89,25 @@ namespace Tron
                 _moveTimer -= _moveInterval;
                 Vector2 bike = _position.ToVector2();
 
-                if (_direction == Direction.Up)   // These will likely need to be changed to properly adjust the direction.
-                    bike.Y -= 1;
+                if (_tempDirection == Direction.Up && _direction != Direction.Down)   // These will likely need to be changed to properly adjust the direction.
+                    _direction = _tempDirection;
+                else if (_tempDirection == Direction.Down && _direction != Direction.Up)
+                    _direction = _tempDirection;
+                else if (_tempDirection == Direction.Left && _direction != Direction.Right)
+                    _direction = _tempDirection;
+                else if (_tempDirection == Direction.Right && _direction != Direction.Left)
+                    _direction = _tempDirection;
+
+                if (_direction == Direction.Up)
+                    bike.Y--;
                 else if (_direction == Direction.Down)
-                    bike.Y += 1;
+                    bike.Y++;
                 else if (_direction == Direction.Left)
-                    bike.X -= 1;
-                else if (_direction == Direction.Right)
-                    bike.X += 1;
+                    bike.X--;
+                else
+                    bike.X++;
+
+
                 moved = true;
                 _position = bike.ToPoint();
                 

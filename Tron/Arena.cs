@@ -20,6 +20,7 @@ namespace Tron
         private int _rows;
         private Random _random = new Random();
         public List<Point> trailList;
+        public List<Point> powerupList;
 
         public Arena(int columns, int rows)
         {
@@ -27,6 +28,7 @@ namespace Tron
             _rows = rows;
             _cells = new CellType[columns, rows];
             trailList = new List<Point>();
+            powerupList = new List<Point>();
             Reset();
         }
         public void Reset()
@@ -70,6 +72,7 @@ namespace Tron
                 }
             }
             _cells[x, y] = CellType.PowerUp;
+            powerupList.Add(new Point(x, y));
         }
         public void Draw(SpriteBatch spriteBatch, Texture2D floorTexture, Texture2D wallTexture, Texture2D trailTexture1, Texture2D trailTexture2, Texture2D powerUpTexture)
         {
