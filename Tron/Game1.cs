@@ -78,8 +78,8 @@ namespace Tron
             player1StartPos = new Point(0, 15);
             player2StartPos = new Point(39, 15);
 
-            _player1 = new Bike(player1StartPos, Direction.Right, Color.White, Keys.W, Keys.S, Keys.A, Keys.D);
-            _player2 = new Bike(player2StartPos, Direction.Left, Color.White, Keys.I, Keys.K, Keys.J, Keys.L);
+            _player1 = new Bike(player1StartPos, Direction.Right, Color.White, Keys.W, Keys.S, Keys.A, Keys.D, AllContent._player1Texture );
+            _player2 = new Bike(player2StartPos, Direction.Left, Color.White, Keys.I, Keys.K, Keys.J, Keys.L, AllContent._player2Texture);
             player1win = false;
             player2win = false;
             restartRec = new Rectangle((_graphics.PreferredBackBufferWidth / 2) - 100, (_graphics.PreferredBackBufferHeight / 2) - 50, 200, 100);
@@ -335,9 +335,9 @@ namespace Tron
         {
             player1win = false;
             player2win = false;
-            _player1 = new Bike(player1StartPos, Direction.Right, Color.White, Keys.W, Keys.S, Keys.A, Keys.D);
+            _player1 = new Bike(player1StartPos, Direction.Right, Color.White, Keys.W, Keys.S, Keys.A, Keys.D, AllContent._player1Texture);
             _player1._moveInterval = _settings.tickspeed;
-            _player2 = new Bike(player2StartPos, Direction.Left, Color.White, Keys.I, Keys.K, Keys.J, Keys.L);
+            _player2 = new Bike(player2StartPos, Direction.Left, Color.White, Keys.I, Keys.K, Keys.J, Keys.L, AllContent._player1Texture);
             _player2._moveInterval = _settings.tickspeed;
             _arena = new Arena(40, 30);
             _startMenu.activeCountDown = true;

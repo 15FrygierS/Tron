@@ -28,9 +28,10 @@ namespace Tron
         private bool _isAlive;
         private Texture2D _sheet;
         private Texture2D _trail;
+        private Texture2D _bikeTexture;
         public float powerUpTimer;
 
-        public Bike(Point start, Direction startDirection, Microsoft.Xna.Framework.Color colour, Keys up, Keys down, Keys left, Keys right)
+        public Bike(Point start, Direction startDirection, Microsoft.Xna.Framework.Color colour, Keys up, Keys down, Keys left, Keys right, Texture2D bikeTexture)
         {
             _position = start;
             _direction = startDirection;
@@ -41,6 +42,8 @@ namespace Tron
             _rightKey = right;
             _moveTimer = 0f;
             _isAlive = true;
+            _bikeTexture = bikeTexture;
+            _tempDirection = startDirection;
         }
 
         public Bike(Bike player)
@@ -117,8 +120,10 @@ namespace Tron
 
         public void Draw(SpriteBatch spriteBatch, int cellSize)
         {
-            Rectangle source = new Rectangle(cellSize * cellSize, 0, cellSize, cellSize);
-            spriteBatch.Draw(Game1.AllContent._pressPlay, _position.ToVector2() * cellSize, source, _colour);
+            //Rectangle source = new Rectangle(cellSize * cellSize, 0, cellSize, cellSize);
+            //spriteBatch.Draw(_bikeTexture, _position.ToVector2() * cellSize, source, _colour);
+
+            spriteBatch.Draw(_bikeTexture, new Rectangle(_position.X * cellSize, _position.Y * cellSize, cellSize, cellSize), _colour);
         }
         public Point Position { get { return _position; } }
 

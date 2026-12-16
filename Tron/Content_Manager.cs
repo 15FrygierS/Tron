@@ -36,6 +36,8 @@ namespace Tron
         public Texture2D _player1winsText;
         public Texture2D _player2winsText;
         public Texture2D _pressRestart;
+        public Texture2D _player1Texture;
+        public Texture2D _player2Texture;
 
         public Content_Manager(ContentManager Content)
         {
@@ -69,6 +71,9 @@ namespace Tron
             _player1winsText = Content.Load<Texture2D>("Szymons_assets/Player 1 Wins-Photoroom");
             _player2winsText = Content.Load<Texture2D>("Szymons_assets/Player 2 Wins-Photoroom");
             _pressRestart = Content.Load<Texture2D>("Szymons_assets/press_restart");
+
+            _player1Texture = Content.Load<Texture2D>("Szymons_assets/blue_character");
+            _player2Texture = Content.Load<Texture2D>("Szymons_assets/orange_character");
         }
     }
 }
