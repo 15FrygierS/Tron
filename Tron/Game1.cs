@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System;
 using static Tron.Shared;
 namespace Tron
 {
@@ -35,6 +36,8 @@ namespace Tron
         Point winTextDimensions;
         Point player1StartPos;
         Point player2StartPos;
+        int player1Score;
+        int player2Score;
         
         public Game1()
         {
@@ -201,6 +204,7 @@ namespace Tron
                     if (!(_arena.IsSafe(tempPlayer1Pos._position) && !tempPlayer1Pos.Collision(_arena.trailList)))
                     {
                         player2win = true;
+                        player2Score++;
                     }
                     else
                     {
@@ -224,6 +228,7 @@ namespace Tron
                     if (!(_arena.IsSafe(tempPlayer2Pos._position) && !tempPlayer2Pos.Collision(_arena.trailList)))
                     {
                         player1win = true;
+                        player1Score++;
                     }
                     else
                     {
@@ -301,6 +306,30 @@ namespace Tron
                 _spriteBatch.Draw(AllContent._backGround, new Rectangle(0, 0, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight), Color.White);
                 _spriteBatch.Draw(AllContent._tieText, winTextRec, Color.White);
                 _spriteBatch.Draw(AllContent._pressRestart, restartRec, Color.White);
+                _spriteBatch.DrawString(
+                    AllContent._font,
+                    $"PLAYER 1 SCORE: " +
+                    $"{player1Score}",
+                    new Vector2(50, _graphics.PreferredBackBufferHeight / 2),
+                    Color.Red,
+                    0f,
+                    Vector2.Zero,
+                    0.7f,
+                    SpriteEffects.None,
+                    0f
+                );
+                _spriteBatch.DrawString(
+                    AllContent._font,
+                    $"PLAYER 2 SCORE: " +
+                    $"{player2Score}",
+                    new Vector2(_graphics.PreferredBackBufferWidth - 200, _graphics.PreferredBackBufferHeight / 2),
+                    Color.Red,
+                    0f,
+                    Vector2.Zero,
+                    0.7f,
+                    SpriteEffects.None,
+                    0f
+                );
             }
             //PLAYER 1 WIN SCREEN DRAWRING
             else if (player1win)
@@ -308,6 +337,31 @@ namespace Tron
                 _spriteBatch.Draw(AllContent._backGround, new Rectangle(0, 0, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight), Color.White);
                 _spriteBatch.Draw(AllContent._player1winsText, winTextRec, Color.White);
                 _spriteBatch.Draw(AllContent._pressRestart, restartRec, Color.White);
+
+                _spriteBatch.DrawString(
+                    AllContent._font,
+                    $"PLAYER 1 SCORE: " +
+                    $"{player1Score}",
+                    new Vector2(50, _graphics.PreferredBackBufferHeight / 2),
+                    Color.Red,
+                    0f,
+                    Vector2.Zero,
+                    0.7f,
+                    SpriteEffects.None,
+                    0f
+                );
+                _spriteBatch.DrawString(
+                    AllContent._font,
+                    $"PLAYER 2 SCORE: " +
+                    $"{player2Score}",
+                    new Vector2(_graphics.PreferredBackBufferWidth - 200, _graphics.PreferredBackBufferHeight / 2),
+                    Color.Red,
+                    0f,
+                    Vector2.Zero,
+                    0.7f,
+                    SpriteEffects.None,
+                    0f
+                );
             }
             //PLAYER 2 WIN SCREEN DRAWRING
             else if (player2win)
@@ -315,6 +369,30 @@ namespace Tron
                 _spriteBatch.Draw(AllContent._backGround, new Rectangle(0, 0, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight), Color.White);
                 _spriteBatch.Draw(AllContent._player2winsText, winTextRec, Color.White);
                 _spriteBatch.Draw(AllContent._pressRestart, restartRec, Color.White);
+                _spriteBatch.DrawString(
+                    AllContent._font,
+                    $"PLAYER 1 SCORE: " +
+                    $"{player1Score}",
+                    new Vector2(50, _graphics.PreferredBackBufferHeight / 2),
+                    Color.Red,
+                    0f,
+                    Vector2.Zero,
+                    0.7f,
+                    SpriteEffects.None,
+                    0f
+                );
+                _spriteBatch.DrawString(
+                    AllContent._font,
+                    $"PLAYER 2 SCORE: " +
+                    $"{player2Score}",
+                    new Vector2(_graphics.PreferredBackBufferWidth - 200, _graphics.PreferredBackBufferHeight / 2),
+                    Color.Red,
+                    0f,
+                    Vector2.Zero,
+                    0.7f,
+                    SpriteEffects.None,
+                    0f
+                );
             }
             //COUNTDOWN DRAWRING
             else if (!activeGame || _startMenu.activeCountDown)
