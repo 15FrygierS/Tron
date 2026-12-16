@@ -14,9 +14,11 @@
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/beep.wav</File>
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/blue_character.png</File>
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/bluebox.png</File>
+    <File>C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/engine-ignition-click-volo-1-00-01.wav</File>
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/futeristic_settings.jpg</File>
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/main_menu.png</File>
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/MicrowaveBeep.wav</File>
+    <File>C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/motorbike-start-hd.wav</File>
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/new_settingsBox.png</File>
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/orange_character.png</File>
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/Szymons_Assets/orangebox.png</File>
@@ -32,6 +34,8 @@
     <File>C:/Users/szymo/source/repos/Tron/Tron/Content/wall.png</File>
   </SourceFiles>
   <DestFiles>
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />

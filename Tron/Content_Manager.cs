@@ -20,6 +20,7 @@ namespace Tron
 
         public SoundEffect _beep1;
         public SoundEffect _beep2;
+        public SoundEffect _moveSound;
 
         public Texture2D _settingsText;
         public Texture2D _settingsBox;
@@ -49,7 +50,8 @@ namespace Tron
             _font = Content.Load<SpriteFont>("Szymons_assets/Arial");
 
             _beep1 = Content.Load<SoundEffect>("Szymons_assets/beep");
-            _beep2 = Content.Load<SoundEffect>("Szymons_assets/MicrowaveBeep");
+            _beep2 = Content.Load<SoundEffect>("Szymons_assets/motorbike-start-hd");
+            _moveSound = Content.Load<SoundEffect>("Szymons_assets/engine-ignition-click-volo-1-00-01");
 
             _TronLable = Content.Load<Texture2D>("Szymons_assets/TRON");
             _backGround = Content.Load<Texture2D>("Szymons_assets/background_2");

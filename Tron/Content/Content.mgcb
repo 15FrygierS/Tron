@@ -125,6 +125,13 @@
 /processorParam:Version=3.8.5.1
 /build:Szymons_Assets/bluebox.png
 
+#begin Szymons_Assets/engine-ignition-click-volo-1-00-01.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Szymons_Assets/engine-ignition-click-volo-1-00-01.wav
+
 #begin Szymons_Assets/futeristic_settings.jpg
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -157,6 +164,13 @@
 /processorParam:Quality=Best
 /processorParam:Version=3.8.5.1
 /build:Szymons_Assets/MicrowaveBeep.wav
+
+#begin Szymons_Assets/motorbike-start-hd.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Szymons_Assets/motorbike-start-hd.wav
 
 #begin Szymons_Assets/new_settingsBox.png
 /importer:TextureImporter

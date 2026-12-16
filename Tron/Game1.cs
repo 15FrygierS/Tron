@@ -209,6 +209,9 @@ namespace Tron
                             tempPlayer1Pos._moveInterval = (float)(_settings.tickspeed * 0.5);
                             tempPlayer1Pos.powerUpTimer = 5;
                         }
+                        SoundEffectInstance movesound = AllContent._moveSound.CreateInstance();
+                        movesound.Volume = 0.1f;
+                        movesound.Play();
                     }
                 }
 
@@ -229,6 +232,9 @@ namespace Tron
                             tempPlayer2Pos._moveInterval = (float)(_settings.tickspeed * 0.5);
                             tempPlayer2Pos.powerUpTimer = 5;
                         }
+                        SoundEffectInstance movesound2 = AllContent._moveSound.CreateInstance();
+                        movesound2.Volume = 0.1f;
+                        movesound2.Play();
                     }
                 }
 
