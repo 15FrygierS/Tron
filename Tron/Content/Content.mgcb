@@ -112,6 +112,19 @@
 /processorParam:Version=3.8.5.1
 /build:Szymons_Assets/blue_character.png
 
+#begin Szymons_Assets/bluebox.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Szymons_Assets/bluebox.png
+
 #begin Szymons_Assets/futeristic_settings.jpg
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -170,6 +183,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Szymons_Assets/orange_character.png
+
+#begin Szymons_Assets/orangebox.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Szymons_Assets/orangebox.png
 
 #begin Szymons_Assets/Player 1 Wins-Photoroom.png
 /importer:TextureImporter
@@ -261,6 +287,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Szymons_Assets/settings.png
+
+#begin Szymons_Assets/Tie-Photoroom.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Szymons_Assets/Tie-Photoroom.png
 
 #begin Szymons_Assets/TRON.png
 /importer:TextureImporter

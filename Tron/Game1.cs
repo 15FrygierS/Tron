@@ -293,6 +293,7 @@ namespace Tron
             else if(player1win && player2win)
             {
                 _spriteBatch.Draw(AllContent._backGround, new Rectangle(0, 0, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight), Color.White);
+                _spriteBatch.Draw(AllContent._tieText, winTextRec, Color.White);
                 _spriteBatch.Draw(AllContent._pressRestart, restartRec, Color.White);
             }
             //PLAYER 1 WIN SCREEN DRAWRING
@@ -320,7 +321,7 @@ namespace Tron
             //GAMEPLAY DRAWRING
             else
             {
-                _arena.Draw(_spriteBatch, AllContent._floor, AllContent._wall, AllContent._pressCredits, AllContent._pressCredits, AllContent._power_speed);
+                _arena.Draw(_spriteBatch, AllContent._floor, AllContent._wall, AllContent._player1Trail, AllContent._player2Trail, AllContent._power_speed);
                 _player1.Draw(_spriteBatch, 20);
                 _player2.Draw(_spriteBatch, 20);
             }
@@ -337,7 +338,7 @@ namespace Tron
             player2win = false;
             _player1 = new Bike(player1StartPos, Direction.Right, Color.White, Keys.W, Keys.S, Keys.A, Keys.D, AllContent._player1Texture);
             _player1._moveInterval = _settings.tickspeed;
-            _player2 = new Bike(player2StartPos, Direction.Left, Color.White, Keys.I, Keys.K, Keys.J, Keys.L, AllContent._player1Texture);
+            _player2 = new Bike(player2StartPos, Direction.Left, Color.White, Keys.I, Keys.K, Keys.J, Keys.L, AllContent._player2Texture);
             _player2._moveInterval = _settings.tickspeed;
             _arena = new Arena(40, 30);
             _startMenu.activeCountDown = true;
