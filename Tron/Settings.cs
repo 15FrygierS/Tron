@@ -46,6 +46,17 @@ namespace Tron
                     SpriteEffects.None,
                     0f
                 );
+            _spriteBatch.DrawString(
+                    Game1.AllContent._font,
+                    $"Click and type to edit, enter or click anywhere else to stop",
+                    new Vector2(tickSpeedRec.X, tickSpeedRec.Y - 50),
+                    Color.White,
+                    0f,
+                    Vector2.Zero,
+                    0.7f,
+                    SpriteEffects.None,
+                    0f
+                );
             _spriteBatch.DrawString(Game1.AllContent._font, userTickspeedInput, new Vector2(tickSpeedRec.X, tickSpeedRec.Y), Color.White);
 
             _spriteBatch.Draw(Game1.AllContent._pressMain_Menu, menuButtonRec, Color.White);
