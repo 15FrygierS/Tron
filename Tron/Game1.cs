@@ -33,6 +33,7 @@ namespace Tron
         bool player2win;
         Rectangle restartRec;
         Rectangle winTextRec;
+        Rectangle _returnToMainMenuRec;
         Point winTextDimensions;
         Point player1StartPos;
         Point player2StartPos;
@@ -90,7 +91,7 @@ namespace Tron
             winTextRec = new Rectangle((_graphics.PreferredBackBufferWidth / 2) - (winTextDimensions.X / 2), (_graphics.PreferredBackBufferHeight / 4) - (winTextDimensions.Y), winTextDimensions.X, winTextDimensions.Y);
 
             _startMenu = new StartMenu(startRectangle, this, _settings);
-
+            _returnToMainMenuRec = new Rectangle(_graphics.PreferredBackBufferWidth/2 - 100, _graphics.PreferredBackBufferHeight- 150, 200, 100);
             base.Initialize();
         }
 
@@ -181,6 +182,18 @@ namespace Tron
                 previousMouseState.LeftButton == ButtonState.Released)
                 {
                     Restart();
+                }
+                if (mouseRectangle.Intersects(_returnToMainMenuRec) && mouseState.LeftButton == ButtonState.Pressed &&
+                previousMouseState.LeftButton == ButtonState.Released)
+                {
+                    Restart();
+                    activeGame = false;
+                    settingsMenu = false;
+                    _creditsPlaying = false;
+                    player1Score = 0;
+                    player2Score = 0;
+                    _startMenu.activeCountDown = false;
+
                 }
             }
             // ACTUAL GAME
@@ -330,6 +343,7 @@ namespace Tron
                     SpriteEffects.None,
                     0f
                 );
+                _spriteBatch.Draw(AllContent._pressMain_Menu, _returnToMainMenuRec, Color.White);
             }
             //PLAYER 1 WIN SCREEN DRAWRING
             else if (player1win)
@@ -362,6 +376,7 @@ namespace Tron
                     SpriteEffects.None,
                     0f
                 );
+                _spriteBatch.Draw(AllContent._pressMain_Menu, _returnToMainMenuRec, Color.White);
             }
             //PLAYER 2 WIN SCREEN DRAWRING
             else if (player2win)
@@ -393,6 +408,7 @@ namespace Tron
                     SpriteEffects.None,
                     0f
                 );
+                _spriteBatch.Draw(AllContent._pressMain_Menu, _returnToMainMenuRec, Color.White);
             }
             //COUNTDOWN DRAWRING
             else if (!activeGame || _startMenu.activeCountDown)
