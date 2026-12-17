@@ -145,6 +145,19 @@
 /processorParam:Version=3.8.5.1
 /build:Szymons_Assets/futeristic_settings.jpg
 
+#begin Szymons_Assets/ijkl keys.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Szymons_Assets/ijkl keys.png
+
 #begin Szymons_Assets/main_menu.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -327,6 +340,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Szymons_Assets/TRON.png
+
+#begin Szymons_Assets/wasd_keys-Photoroom.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Szymons_Assets/wasd_keys-Photoroom.png
 
 #begin wall.png
 /importer:TextureImporter

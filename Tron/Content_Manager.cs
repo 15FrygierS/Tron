@@ -42,6 +42,8 @@ namespace Tron
         public Texture2D _tieText;
         public Texture2D _player1Trail;
         public Texture2D _player2Trail;
+        public Texture2D _wasd;
+        public Texture2D _ijkl;
 
         public Content_Manager(ContentManager Content)
         {
@@ -83,6 +85,12 @@ namespace Tron
 
             _player1Trail = Content.Load<Texture2D>("Szymons_assets/bluebox");
             _player2Trail = Content.Load<Texture2D>("Szymons_assets/orangebox");
+
+            _wasd = Content.Load<Texture2D>("Szymons_assets/wasd_keys-Photoroom");
+            _ijkl = Content.Load<Texture2D>("Szymons_assets/ijkl keys");
+
+
+
         }
     }
 }

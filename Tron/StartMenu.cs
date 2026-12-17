@@ -39,6 +39,8 @@ namespace Tron
                 _spriteBatch.Draw(Game1.AllContent._pressCredits, _creditsRectangle, Color.White);
 
                 _spriteBatch.Draw(Game1.AllContent._pressSettings, new Rectangle(10, 10, 100, 50), Color.White);
+                _spriteBatch.Draw(Game1.AllContent._wasd, new Rectangle(100, (_graphics.PreferredBackBufferWidth / 2) - 100 , 300, 300), Color.White);
+                _spriteBatch.Draw(Game1.AllContent._ijkl, new Rectangle(400, (_graphics.PreferredBackBufferWidth / 2) -30, 250, 170), Color.White);
             }
             else
             {
